@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sndclf"
+version = "0.1.0"
+description = "SND@LHC event classifier: neutral-hadron background / nu_e CC / nu_mu CC / NC"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.22",
+    "scikit-learn>=1.1",
+    "pyyaml>=6.0",
+    "matplotlib>=3.5",
+]
+
+[project.optional-dependencies]
+legacy = ["torch_geometric>=2.3"]  # only to convert the old pre-processed graph folders
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+include = ["sndclf*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

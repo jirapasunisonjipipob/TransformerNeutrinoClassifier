@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+.DS_Store
+# project-root folders only (sndclf/data/ is code and must not be ignored)
+/data/
+/runs/
+/logs/
+/results/
+*.pt
+*.pth
+
+# kept on this computer only, never pushed
+/README.md

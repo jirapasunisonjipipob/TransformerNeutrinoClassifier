@@ -1,0 +1,17 @@
+# Local + global: two EdgeConv blocks capture fine shower structure (e.g. a
+# narrow EM core), then transformer layers relate distant parts of the event.
+model:
+  name: transformer
+  dim: 128
+  heads: 8
+  n_layers: 4
+  ff_mult: 4
+  dropout: 0.1
+  n_local: 2
+  k: 16
+  head_hidden: 256
+  use_event_features: true
+
+training:
+  lr: 0.0005
+  batch_size: 32   # attention memory grows with hits^2; raise on large GPUs

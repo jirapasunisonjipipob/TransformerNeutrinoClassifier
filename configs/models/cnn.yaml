@@ -1,0 +1,13 @@
+# 2D ResNet on per-view detector images (rows = detector stations along z,
+# columns = transverse position around the shower), channels = energy and hit
+# count for each view, plus the event-level summary features.
+model:
+  name: cnn
+  channels: [32, 64, 128, 256]
+  blocks_per_stage: 2
+  dropout: 0.2
+  head_hidden: 256
+  use_event_features: true
+
+training:
+  batch_size: 128

@@ -1,0 +1,10 @@
+# Gradient-boosted trees (scikit-learn HistGradientBoosting) on the
+# event-level summary features only. Fast, strong baseline; no GPU needed.
+model:
+  name: bdt
+  learning_rate: 0.05
+  max_iter: 2000
+  max_leaf_nodes: 63
+  min_samples_leaf: 40
+  l2_regularization: 1.0
+  n_iter_no_change: 50

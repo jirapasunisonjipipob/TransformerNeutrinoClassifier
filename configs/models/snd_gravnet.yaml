@@ -1,0 +1,23 @@
+# Port of the old SNDShowerClassifier (FCGNN/SNDShowerClassifier_Full_FC_RC_RD.yaml):
+# station-spread hit features + 2 x GravNet with Z-directional (DGN) aggregation
+# + forward centrality + attention (GMT-style) pooling + 2-layer MLP.
+# Use it as the reference point for the old model inside the new pipeline.
+model:
+  name: gravnet
+  hidden: 64
+  space_dim: 4
+  prop_dim: 32
+  k: 16
+  n_layers: 2
+  directional: true
+  centrality: true
+  pooling: attention
+  pool_heads: 4
+  pool_seeds: 5
+  head_hidden: 64
+  head_layers: 2
+  dropout: 0.3
+  use_event_features: false
+
+training:
+  weight_decay: 0.0001

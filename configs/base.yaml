@@ -1,0 +1,33 @@
+# Shared defaults. Every file in configs/models/ is merged on top of this one,
+# and any key can be overridden from the command line with --set key.sub=value.
+
+data:
+  max_hits: 1024        # hits per event given to point models (2048 recommended on large GPUs);
+                        # all features are still computed from every hit
+  hit_selection: core   # which hits to keep above max_hits: core (keep dense shower cores) | random
+  core_window_cm: 1.0   # neighbourhood used to measure hit density (~ Moliere radius of tungsten)
+  halo_frac: 0.25       # share of the kept SciFi hits drawn at random from outside the cores
+  hit_dropout: 0.0      # train-time augmentation: fraction of hits randomly dropped
+  use_time: true        # include the event-relative hit time as a feature
+  image:                # used only by image models (cnn)
+    window_cm: 40.0     # transverse window centred on the median hit position of each view
+    bins: 128           # pixels across the window
+
+training:
+  epochs: 60
+  batch_size: 64
+  lr: 0.001
+  weight_decay: 0.05
+  warmup_frac: 0.05     # fraction of steps spent warming up (one-cycle cosine schedule)
+  label_smoothing: 0.05
+  class_weights: inverse          # inverse | sqrt_inverse | none
+  grad_clip: 5.0
+  ema_decay: 0.999                # exponential moving average of the weights; 0 disables
+  amp: true                       # mixed precision (CUDA only)
+  select_metric: balanced_accuracy  # validation metric used to keep the best checkpoint
+  early_stop_patience: 15
+  num_workers: 4
+  checkpoint_minutes: 15          # save progress this often (Ctrl+C also saves); resume with --resume RUN_DIR
+  mps_memory_fraction: 0.7        # Apple GPU: cap memory at this fraction of macOS's recommended GPU budget
+  min_free_disk_gb: 3             # auto-pause (progress saved) below this free disk, or on critical memory pressure
+  seed: 42

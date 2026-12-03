@@ -1,0 +1,19 @@
+# Re-implementation of the old FCGNN/base_model.yaml:
+# 2 x GravNet + mean pooling + small MLP. Kept as the simplest baseline.
+model:
+  name: gravnet
+  hidden: 64
+  space_dim: 4
+  prop_dim: 8
+  k: 16
+  n_layers: 2
+  directional: false
+  centrality: false
+  pooling: mean
+  head_hidden: 64
+  head_layers: 1
+  dropout: 0.3
+  use_event_features: false
+
+training:
+  weight_decay: 0.0001

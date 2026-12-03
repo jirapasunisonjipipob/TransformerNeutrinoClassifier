@@ -1,0 +1,6 @@
+torch>=2.1
+numpy>=1.22
+scikit-learn>=1.1
+pyyaml>=6.0
+matplotlib>=3.5
+pytest>=7

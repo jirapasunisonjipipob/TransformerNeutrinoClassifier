@@ -1,0 +1,17 @@
+# Hit-level transformer: every hit is a token, global self-attention,
+# [CLS] + mean pooling, plus the event-level summary features.
+model:
+  name: transformer
+  dim: 128
+  heads: 8
+  n_layers: 6
+  ff_mult: 4
+  dropout: 0.1
+  n_local: 0
+  head_hidden: 256
+  use_event_features: true
+  grad_checkpoint: false   # true: much less GPU memory, ~30% slower (used on the Mac)
+
+training:
+  lr: 0.0005
+  batch_size: 32   # attention memory grows with hits^2; raise on large GPUs

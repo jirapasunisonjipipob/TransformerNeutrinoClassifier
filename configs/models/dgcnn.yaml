@@ -1,0 +1,11 @@
+# Dynamic graph CNN (EdgeConv, ParticleNet-style): kNN graph rebuilt in feature
+# space at every layer, multi-scale feature concatenation, mean+max pooling,
+# plus the event-level summary features in the classifier head.
+model:
+  name: dgcnn
+  dim: 128
+  k: 16
+  n_layers: 4
+  dropout: 0.1
+  head_hidden: 256
+  use_event_features: true

@@ -1,0 +1,31 @@
+# Train one model on a CERN HTCondor H100 GPU. Submit from the repository root on AFS:
+#
+#   mkdir -p logs
+#   condor_submit scripts/condor/train.sub data=/eos/user/j/jjipipob/snd_300cut model=transformer \
+#                 env=/eos/user/j/jjipipob/sndclf-env/bin/activate
+#
+# data  (required) prepared dataset directory on EOS
+# model (default transformer) a name from configs/models/
+# env   activate script made by scripts/condor/setup_lxplus.sh
+# out   (optional) run directory; default <data>_runs/<model>
+# extra (optional) more sndclf.train options, quoted, e.g. 'extra=--epochs 1' or
+#       'extra=--set data.max_hits=2048 --batch-size 64'
+
+MODEL        = $(model:transformer)
+executable   = scripts/condor/train.sh
+arguments    = "$(data) $(MODEL) $(extra:)"
+environment  = "SNDCLF_REPO=$ENV(PWD) SNDCLF_ENV=$(env:) SNDCLF_OUT=$(out:) SNDCLF_WORKERS=6"
+output       = logs/train_$(MODEL).$(ClusterId).out
+error        = logs/train_$(MODEL).$(ClusterId).err
+log          = logs/train_$(MODEL).$(ClusterId).log
+
+request_gpus     = 1
+requirements     = regexp("H100", TARGET.GPUs_DeviceName)
+request_cpus     = 8
+request_memory   = 32 GB
+request_disk     = 25 GB
++JobFlavour      = "testmatch"
++AccountingGroup = "group_u_SNDLHC.users"
+should_transfer_files = YES
+
+queue
